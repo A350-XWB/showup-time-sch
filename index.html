@@ -17,8 +17,8 @@ canvas,#pv img{width:100%;height:auto;border:1px solid var(--ln);border-radius:6
 .ov td{padding:4px 8px;border-bottom:1px solid var(--ln)}.ov input{padding:6px 8px}
 .refd{margin:10px 0}.refd summary{font-size:14px}#ref p{margin:8px 0}#ref table{margin:6px 0;width:100%}
 input[type=number]{text-align:right}
-</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="월간 스케쥴"><meta name="theme-color" content="#0b3d91"></head><body><main>
-<h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">v1.5</small></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div>
+</style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="월간 스케쥴"><meta name="theme-color" content="#0b3d91"><style>.updb{font-size:12px;line-height:1.3;padding:4px 10px;border-radius:14px;border:1px solid #64748b;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;font-weight:600;vertical-align:middle}.updb.new{background:#f97316;border-color:#f97316;color:#fff;animation:updp 1.6s ease-in-out infinite}@keyframes updp{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}.updt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style></head><body><main>
+<h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V1.6</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div>
 <section class="card"><h2>1. PDF 선택</h2><label class="btn p" for="fi">PDF 2개 선택</label><input id="fi" type="file" accept=".pdf,application/pdf" multiple hidden>
 <div id="st" style="margin-top:8px"></div><div class="mt">Fridge View Detail과 CWP Crew Roster Report를 한 번에, 또는 하나씩 고르세요. 파일은 이 기기에서만 읽고 어디로도 전송하지 않습니다.</div></section>
 <section class="card"><h2>2. 승무원 한글 이름</h2><div class="row"><button id="knEx">⇪ 한글 이름 내보내기</button><label class="btn" for="knFile">⇩ 한글 이름 가져오기</label><input type="file" id="knFile" accept=".csv,text/csv,text/plain,text/comma-separated-values" hidden><span class="chip" id="knN"></span></div><div class="hint">한글 이름은 <b>사번 기준</b>으로 이 기기에 저장되어, 다음 달 PDF를 읽어도 그대로 적용됩니다. 이름 입력은 아래 <b>표시 옵션 → 이름·사번 바꾸기</b>에서 합니다(CWP PDF를 읽으면 나타남).<br>내보내기 파일(<b>crew_korean_names.csv</b> · 사번, 영문 이름, 한글 이름)은 Flight Brief 앱과 같은 형식입니다. iCloud Drive에 저장해 두면 다른 아이패드·PC·Flight Brief에서 가져올 수 있고, 가져오면 사번이 같은 사람의 이름이 한글로 바뀝니다.</div></section>
@@ -196,7 +196,7 @@ function bind(){document.addEventListener('input',e=>{const t=e.target;if(t.data
  $('#fi').onchange=e=>{const f=[...e.target.files];e.target.value='';onFiles(f)};
  $('#rd').onclick=()=>{for(const k of['fc','out','turn','dom','dc'])CF[k]=clone(DEF[k]);saveCF();fillForm();regen();toast('기본값으로 되돌렸습니다')};
  $('#rk').onclick=()=>{saveCF();go();toast('적용했습니다')}}
-if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){let rl=false;const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(had&&!rl){rl=true;location.reload()}});navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(function(){})}
+if('serviceWorker' in navigator&&/^https?:/.test(location.protocol)){navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{r.update().catch(()=>{});document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(function(){})}
 /* ---------- 한글 이름 공유 (Flight Brief와 같은 CSV) ---------- */
 const csvCell=v=>{v=String(v==null?'':v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
 function csvParse(t){const R=[];let r=[],c='',q=false;t=t.replace(/^﻿/,'');for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}else if(ch==='"')q=true;else if(ch===','||ch==='\t'||ch===';'){r.push(c);c=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);R.push(r);r=[];c=''}else c+=ch}if(c||r.length){r.push(c);R.push(r)}return R.filter(x=>x.some(v=>v.trim()))}
@@ -214,4 +214,21 @@ $('#knEx').onclick=()=>knExport();
 $('#knFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;const n=knImport(await f.text());toast(n?'한글 이름 '+n+'명을 가져왔습니다':'가져올 이름을 찾지 못했습니다');if(SRC.cwp)crewList();knCount();regen()};
 function knCount(){const n=Object.keys(CF.ov).filter(id=>CF.ov[id].n).length;const e=$('#knN');if(e)e.textContent=n?'저장된 한글 이름 '+n+'명':'저장된 한글 이름 없음'}
 $('#rules').innerHTML=rulesHtml();$('#ref').innerHTML=REF;fillForm();bind();stat();knCount();
-</script></body></html>
+</script><script>/* 업데이트 버튼: 앱에 들어올 때마다 조용히 새 버전 확인 → 있으면 버튼에 표시, 누르면 적용 */
+(function(){var CUR='V1.6',PFX='skd-v',b=document.getElementById('updb');
+if(!b||!('serviceWorker' in navigator)||location.protocol!=='https:'||window.top!==window)return;
+var nv=null,busy=false,applying=false;
+function toast(t){var d=document.createElement('div');d.className='updt';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
+function show(){b.hidden=false;if(applying){b.textContent='업데이트 적용 중…';b.className='updb';return}
+ if(nv){b.textContent='⬆ 새 버전 '+nv+' · 눌러서 적용';b.className='updb new'}else{b.textContent='✓ 최신 버전 '+CUR;b.className='updb'}}
+function chk(){if(busy||applying)return Promise.resolve();busy=true;
+ return fetch('sw.js?chk='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():''}).then(function(t){
+  var m=new RegExp(PFX+'([0-9]+\\.[0-9]+)','i').exec(t);if(m){var v='V'+m[1];nv=v!==CUR?v:null;show()}}).catch(function(){}).then(function(){busy=false})}
+b.onclick=function(){if(!nv){b.textContent='확인 중…';chk().then(function(){show();if(!nv)toast('현재 '+CUR+'이(가) 최신 버전입니다')});return}
+ applying=true;show();var done=false;function go(){if(!done){done=true;location.reload()}}
+ navigator.serviceWorker.addEventListener('controllerchange',go);
+ navigator.serviceWorker.getRegistration().then(function(r){if(!r)return navigator.serviceWorker.register('sw.js');return r.update().then(function(){if(!r.installing&&!r.waiting)setTimeout(go,300);else if(r.waiting)r.waiting.postMessage&&r.waiting.postMessage('skip')})}).catch(function(){setTimeout(go,300)});
+ setTimeout(go,8000)};
+show();setTimeout(chk,2500);
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')chk()});
+window.addEventListener('online',chk);setInterval(chk,30*60*1000)})();</script></body></html>
