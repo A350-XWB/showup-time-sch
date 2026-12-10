@@ -18,8 +18,9 @@ canvas,#pv img{width:100%;height:auto;border:1px solid var(--ln);border-radius:6
 .refd{margin:10px 0}.refd summary{font-size:14px}#ref p{margin:8px 0}#ref table{margin:6px 0;width:100%}
 .rr{display:flex;flex-wrap:wrap;gap:6px 28px;align-items:flex-start}.rr>div:first-child{flex:1 1 380px}.hm{margin-top:14px;flex:0 1 300px}
 input[type=number]{text-align:right}
+.skw{overflow-x:auto;margin:6px 0 12px}.skw table{width:100%}.skc h3{color:var(--bl)}.skc .rt td:last-child{white-space:normal}.skc .rt td,.skc .rt th{padding:4px 6px;font-size:12.5px}.skc .rt th[rowspan]{white-space:nowrap;vertical-align:top;font-size:12px}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="월간 스케쥴"><meta name="theme-color" content="#0b3d91"><style>.updb{font-size:12px;line-height:1.3;padding:4px 10px;border-radius:14px;border:1px solid #64748b;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;font-weight:600;vertical-align:middle}.updb.new{background:#f97316;border-color:#f97316;color:#fff;animation:updp 1.6s ease-in-out infinite}@keyframes updp{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}.updt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style></head><body><main>
-<h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.0</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div>
+<h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.1</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div>
 <section class="card"><h2>1. PDF 선택</h2><label class="btn p" for="fi">PDF 2개 선택</label><input id="fi" type="file" accept=".pdf,application/pdf" multiple hidden><button id="sc" hidden style="margin-left:8px">저장된 PDF 지우기</button>
 <div id="st" style="margin-top:8px"></div><div class="mt">Fridge View Detail과 CWP Crew Roster Report를 한 번에, 또는 하나씩 고르세요. 파일은 이 기기에서만 읽고 어디로도 전송하지 않습니다. 한 번 읽은 PDF는 이 기기에 저장되어, 앱을 다시 열어도 그대로 남아 있습니다.</div></section>
 <section class="card"><h2>2. 승무원 한글 이름</h2><div class="row"><button id="knEx">⇪ 한글 이름 내보내기</button><label class="btn" for="knFile">⇩ 한글 이름 가져오기</label><input type="file" id="knFile" accept=".csv,text/csv,text/plain,text/comma-separated-values" hidden><span class="chip" id="knN"></span></div><div class="hint">한글 이름은 <b>사번 기준</b>으로 이 기기에 저장되어, 다음 달 PDF를 읽어도 그대로 적용됩니다. 이름 입력은 아래 <b>표시 옵션 → 이름 바꾸기</b>에서 합니다(CWP PDF를 읽으면 나타남).<br>내보내기 파일(<b>crew_korean_names.csv</b> · 사번, 영문 이름, 한글 이름)은 Flight Brief 앱과 같은 형식입니다. iCloud Drive에 저장해 두면 다른 아이패드·PC·Flight Brief에서 가져올 수 있고, 가져오면 사번이 같은 사람의 이름이 한글로 바뀝니다.</div></section>
@@ -52,6 +53,60 @@ input[type=number]{text-align:right}
 <tr><td>Instructor (Local Flight) as a PIC</td><td>JT</td><td>-</td><td>T</td></tr><tr><td>Instructor (Local Flight)</td><td>GT</td><td>-</td><td>-</td></tr><tr><td>Student (Local Flight)</td><td>GS</td><td>-</td><td>S</td></tr>
 <tr><td>Observer</td><td>O</td><td>O</td><td>O</td></tr><tr><td>Deadheading</td><td>Ex</td><td>Ex</td><td>Ex</td></tr><tr><td>Auditor</td><td>GY</td><td>NY</td><td>Y</td></tr></table>
 <p class="hint">Note: 1) 소형항공운송사업 기장이 Aircraft Recurrent Training을 위해 Non-PIC로 근무하는 경우<br>출처: Flight Crew Reference Manual 제6장 FORMS 6.3 (REV. 26 JUN 2024)</p></div></details>
+<details class="refd"><summary>▶ 참고자료 (SKD Code)</summary><div class="mt skc" style="margin-top:8px">
+<h3>SKD CODE</h3>
+<div class="skw"><table class="rt"><tr><th>구분</th><th>영문</th><th>국문</th><th>CODE</th></tr>
+<tr><th rowspan="7">DAYS OFF</th><td>Auto tagged days off</td><td>패턴 Day off</td><td>ATDO</td></tr>
+<tr><td>Auto rostered day off</td><td>사전 배정 Day off</td><td>ADO</td></tr>
+<tr><td>Day off</td><td>당월 배정 Day off</td><td>DO</td></tr>
+<tr><td>Request day off</td><td>사전 요청</td><td>PDO</td></tr>
+<tr><td>Compensation day off</td><td>보상 Day off</td><td>CDO</td></tr>
+<tr><td>Requested compensation day off</td><td>보상 Day off</td><td>RCDO</td></tr>
+<tr><td>Offset day off to last year</td><td>전년 부족 Day off</td><td>LDO</td></tr>
+<tr><th rowspan="4">VIOLATION</th><td>Punishment</td><td>처벌</td><td>PUN</td></tr>
+<tr><td>Missed flight</td><td>비행 결근</td><td>ABS</td></tr>
+<tr><td>Late Show-up</td><td>브리핑 지각</td><td>ATB</td></tr>
+<tr><td>Missed stand-by</td><td>대기 근무 미수행</td><td>ABD</td></tr>
+<tr><th rowspan="3">기타</th><td>Office support</td><td>사무실 지원</td><td>OFC</td></tr>
+<tr><td>Visa interview</td><td>VISA 인터뷰</td><td>ITV</td></tr>
+<tr><td>Labor union affairs</td><td>노동조합 활동</td><td>UNI</td></tr>
+<tr><th rowspan="2">FLIGHT CANCEL</th><td>Flight cancel</td><td>비행 취소 (교통비 지급)</td><td>CXI</td></tr>
+<tr><td>Flight cancel</td><td>비행 취소 (교통비 미지급)</td><td>CXG</td></tr>
+<tr><th rowspan="10">VACATION</th><td>Temporary Retirement</td><td>휴직</td><td>HUJ</td></tr>
+<tr><td>Unpaid Family care Leave</td><td>가족돌봄 휴가</td><td>FVC</td></tr>
+<tr><td>Unpaid Family care Leave</td><td>가족돌봄 휴직</td><td>HUJ</td></tr>
+<tr><td>Unpaid Menstruation Leave</td><td>무급 생리휴가</td><td>PVC</td></tr>
+<tr><td>Annual Leave</td><td>연차휴가 (사전 신청)</td><td>YVC</td></tr>
+<tr><td>Post-roster Annual Leave</td><td>연차휴가 (당월 신청)</td><td>YVL</td></tr>
+<tr><td>Sick Leave Substitution</td><td>연차휴가 (병가 대체)</td><td>YVS</td></tr>
+<tr><td>Infertility Treatment Leave</td><td>난임치료 휴가 (유급)</td><td>HVK</td></tr>
+<tr><td>Infertility Treatment-Unpaid</td><td>난임치료 휴가 (무급)</td><td>HVL</td></tr>
+<tr><td>Maternity Leave</td><td>산후보호 휴가</td><td>MAV</td></tr>
+<tr><th rowspan="6">SICK LEAVE</th><td>Sick leave (work)</td><td>병가 (공상)</td><td>INJ</td></tr>
+<tr><td>Sick leave (work)</td><td>병가 (항공성 중이염)</td><td>INE</td></tr>
+<tr><td>Sick leave (private)</td><td>병가 (사상)</td><td>ILL</td></tr>
+<tr><td>Sick leave (private)</td><td>휴직</td><td>HUJ</td></tr>
+<tr><td>Unfixed skd</td><td>SKD 미확정 (익일)</td><td>UFS</td></tr>
+<tr><td>The day unfixed skd</td><td>SKD 미확정 (당일)</td><td>DFS</td></tr>
+<tr><th rowspan="10">STAND-BY</th><td>Airport stand-by A (GMP)</td><td>GMP 공항대기</td><td>SA</td></tr>
+<tr><td>Airport stand-by B (GMP)</td><td>GMP 공항대기</td><td>SB</td></tr>
+<tr><td>Airport stand-by C (GMP)</td><td>GMP 공항대기</td><td>SC</td></tr>
+<tr><td>Airport stand-by A (ICN)</td><td>ICN 공항대기</td><td>IA</td></tr>
+<tr><td>Airport stand-by B (ICN)</td><td>ICN 공항대기</td><td>IB</td></tr>
+<tr><td>Airport stand-by C (ICN)</td><td>ICN 공항대기</td><td>IC</td></tr>
+<tr><td>Ready for flight</td><td>자택 대기</td><td>RF</td></tr>
+<tr><td>Standby</td><td>비행근무 투입 대기</td><td>STBY</td></tr>
+<tr><td>Standby</td><td>장거리 전담</td><td>CT3 / CT4 / CT6</td></tr></table></div>
+<h3>SKD CODE</h3>
+<div class="skw"><table class="rt"><tr><th>CODE</th><th>영문</th><th>국문</th><th>세부 내용</th></tr>
+<tr><td>ATDO</td><td>Auto tagged days off</td><td>패턴 Day off</td><td>비행근무에 따른 Day Off</td></tr>
+<tr><td>ADO</td><td>Auto rostered day off</td><td>사전 배정 Day off</td><td>(공시 시점) 사전 부여된 Day off</td></tr>
+<tr><td>DO</td><td>Day off</td><td>당월 배정 Day off</td><td>당월 부여된 Day off</td></tr>
+<tr><td>PDO</td><td>Requested day off</td><td>사전 요청</td><td>지정 Day Off</td></tr>
+<tr><td>CDO</td><td>Compensation day off</td><td>보상 Day off</td><td>비정상운항 등 비행근무시간 초과 시 추가 부여되는 Day off (연간 DO 합산 제외)</td></tr>
+<tr><td>RCDO</td><td>Requested Compensation day off</td><td>보상 Day off</td><td>근무인원 부족 시 추가 부여되는 Day off (현재 업무기여수당 지급)</td></tr>
+<tr><td>LDO</td><td>Offset day off to last year</td><td>전년 부족 Day off</td><td>전년도 미부여 Day off (현재 휴무수당 지급)</td></tr></table></div>
+</div></details>
 <div id="crew"></div></details></section>
 <section id="res"></section>
 <section class="card"><details><summary>▼ 설치 방법 (아이패드·PC)</summary><div class="mt" style="margin-top:8px">· <b>아이패드</b>: Safari로 이 주소를 열고 공유 버튼 → “홈 화면에 추가”. 이후 홈 화면 아이콘으로 실행하면 인터넷 없이도 열립니다.<br>· <b>PC</b>: Chrome·Edge 주소창 오른쪽의 설치 아이콘(앱 설치)을 누르세요. 또는 index.html 파일을 내려받아 더블클릭해도 인터넷 없이 쓸 수 있습니다.<br>· 읽은 PDF와 결과는 이 기기 밖으로 전송되지 않습니다.</div></details></section>
@@ -239,7 +294,7 @@ $('#knFile').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!
 function knCount(){const n=Object.keys(CF.ov).filter(id=>CF.ov[id].n).length;const e=$('#knN');if(e)e.textContent=n?'저장된 한글 이름 '+n+'명':'저장된 한글 이름 없음'}
 $('#rules').innerHTML=rulesHtml();$('#ref').innerHTML=REF;fillForm();bind();stat();srcRestore();knCount();
 </script><script>/* 업데이트 버튼: 앱에 들어올 때마다 조용히 새 버전 확인 → 있으면 버튼에 표시, 누르면 적용 */
-(function(){var CUR='V2.0',PFX='skd-v',b=document.getElementById('updb');
+(function(){var CUR='V2.1',PFX='skd-v',b=document.getElementById('updb');
 if(!b||!('serviceWorker' in navigator)||location.protocol!=='https:'||window.top!==window)return;
 var nv=null,busy=false,applying=false;
 function toast(t){var d=document.createElement('div');d.className='updt';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
