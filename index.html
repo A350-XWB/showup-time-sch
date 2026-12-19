@@ -1,4 +1,4 @@
-<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>월간 스케쥴</title><style>
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>월간 스케쥴</title><script>/* 주간/야간: 고른 값이 없으면 기기 설정을 따름 */(function(){try{var t=localStorage.getItem('skdTheme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}})();</script><style>
 :root{--bg:#eef1f6;--pn:#fff;--ln:#d5dbe6;--tx:#1b2433;--mt:#5d6b82;--bl:#0b3d91;--bl2:#e9f0fb;--ok:#0a7d3b;--wr:#8a5a00;--wb:#fff4d6;--in:#fff}
 :root:not([data-theme=light]){}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0e1420;--pn:#161f30;--ln:#2a3750;--tx:#e6ecf7;--mt:#93a3bf;--bl:#8db8ff;--bl2:#1b2a46;--ok:#4cd08a;--wr:#f0b64a;--wb:#2a2210;--in:#0e1624}}
@@ -22,8 +22,12 @@ input[type=number]{text-align:right}
 .top{position:sticky;top:0;z-index:5;background:var(--bg);margin:-16px -14px 0;padding:12px 14px 8px;border-bottom:1px solid var(--ln)}
 .pc{width:80px!important}.pyc td:last-child{white-space:normal}.pyt td,.pyt th{padding:4px 7px;font-size:13px;text-align:center}.pyt tr.dh td{color:var(--mt)}.pys{margin:10px 0;width:100%}.pys td:last-child{text-align:right}
 .skw{overflow-x:auto;margin:6px 0 12px}.skw table{width:100%}.skc h3{color:var(--bl)}.skc .rt td:last-child{white-space:normal}.skc .rt td,.skc .rt th{padding:4px 6px;font-size:12.5px}.skc .rt th[rowspan]{white-space:nowrap;vertical-align:top;font-size:12px}
+:root{--mbd:#7d8fa8;color-scheme:light}:root[data-theme=dark]{--mbd:#4a6084;color-scheme:dark}:root[data-theme=dark] :is(button,.btn){border-color:var(--mbd)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--mbd:#4a6084;color-scheme:dark}:root:not([data-theme=light]) :is(button,.btn){border-color:var(--mbd)}:root:not([data-theme=light]) #pv img{filter:invert(.9) hue-rotate(180deg)}}
+:root[data-theme=dark] #pv img{filter:invert(.9) hue-rotate(180deg)}
+.top h1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.thm{margin-left:auto;font-size:13px;line-height:1.3;padding:6px 12px;font-weight:600;white-space:nowrap}.top .thm,.top .updb:not(.new){border:1.5px solid var(--mbd)}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="월간 스케쥴"><meta name="theme-color" content="#0b3d91"><style>.updb{font-size:12px;line-height:1.3;padding:4px 10px;border-radius:14px;border:1px solid #64748b;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;font-weight:600;vertical-align:middle}.updb.new{background:#f97316;border-color:#f97316;color:#fff;animation:updp 1.6s ease-in-out infinite}@keyframes updp{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}.updt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style></head><body><main>
-<header class="top"><h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.22</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div></header>
+<header class="top"><h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.23</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button><button class="thm" id="thm" type="button"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div></header>
 <section class="card"><h2>1. PDF 선택</h2><label class="btn p" for="fi">PDF 2개 선택</label><input id="fi" type="file" accept=".pdf,application/pdf" multiple hidden><button id="sc" hidden style="margin-left:8px">저장된 PDF 지우기</button>
 <div id="st" style="margin-top:8px"></div><div class="mt">Fridge View Detail과 CWP Crew Roster Report를 한 번에, 또는 하나씩 고르세요. 파일은 이 기기에서만 읽고 어디로도 전송하지 않습니다. 한 번 읽은 PDF는 이 기기에 저장되어, 앱을 다시 열어도 그대로 남아 있습니다.</div></section>
 <section class="card"><h2>2. 승무원 한글 이름</h2><div class="row"><button id="knEx">⇪ 한글 이름 내보내기</button><label class="btn" for="knFile">⇩ 한글 이름 가져오기</label><input type="file" id="knFile" accept=".csv,text/csv,text/plain,text/comma-separated-values" hidden><span class="chip" id="knN"></span></div><div class="hint">한글 이름은 <b>사번 기준</b>으로 이 기기에 저장되어, 다음 달 PDF를 읽어도 그대로 적용됩니다. 이름 입력은 아래 <b>표시 옵션 → 이름 바꾸기</b>에서 합니다(CWP PDF를 읽으면 나타남).<br>내보내기 파일(<b>crew_korean_names.csv</b> · 사번, 영문 이름, 한글 이름)은 Flight Brief 앱과 같은 형식입니다. iCloud Drive에 저장해 두면 다른 아이패드·PC·Flight Brief에서 가져올 수 있고, 가져오면 사번이 같은 사람의 이름이 한글로 바뀝니다.</div></section>
@@ -364,8 +368,12 @@ document.addEventListener('change',e=>{const t=e.target;if(!t.dataset)return;
  else if(t.dataset.tz!==undefined){const m=CF.tzx||(CF.tzx={});if(t.value===''||isNaN(+t.value))delete m[t.dataset.tz];else m[t.dataset.tz]=+t.value;saveCF();payKeep('input[data-tz="'+t.dataset.tz+'"]')}});
 $('#prd').onclick=()=>{CF.pay=clone(DEF.pay);saveCF();fillForm();regen();toast('비용계산 기준을 기본값으로 되돌렸습니다')};
 $('#rules').innerHTML=rulesHtml();$('#ref').innerHTML=REF;fillForm();bind();stat();srcRestore();knCount();
-</script><script>/* 업데이트 버튼: 앱에 들어올 때마다 조용히 새 버전 확인 → 있으면 버튼에 표시, 누르면 적용 */
-(function(){var CUR='V2.22',PFX='skd-v',b=document.getElementById('updb');
+</script><script>/* 주간/야간 단추 */(function(){var R=document.documentElement,b=document.getElementById('thm'),mq=window.matchMedia('(prefers-color-scheme:dark)'),mc=document.querySelector('meta[name=theme-color]');
+function dark(){var t=R.getAttribute('data-theme');return t==='dark'||(t!=='light'&&mq.matches)}
+function paint(){var k=dark();b.textContent=k?'☀️ 주간':'🌙 야간';b.setAttribute('aria-label',k?'야간 화면 · 누르면 주간':'주간 화면 · 누르면 야간');if(mc)mc.content=k?'#0e1420':'#0b3d91'}
+b.onclick=function(){var t=dark()?'light':'dark';R.setAttribute('data-theme',t);try{localStorage.setItem('skdTheme',t)}catch(e){}paint()};
+if(mq.addEventListener)mq.addEventListener('change',paint);paint()})();</script><script>/* 업데이트 버튼: 앱에 들어올 때마다 조용히 새 버전 확인 → 있으면 버튼에 표시, 누르면 적용 */
+(function(){var CUR='V2.23',PFX='skd-v',b=document.getElementById('updb');
 if(!b||!('serviceWorker' in navigator)||location.protocol!=='https:'||window.top!==window)return;
 var nv=null,busy=false,applying=false;
 function toast(t){var d=document.createElement('div');d.className='updt';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}
