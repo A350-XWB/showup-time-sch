@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>CREW REST 교대표</title>
+<script>try{var t=localStorage.getItem("crTheme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--bg:#f4f6fa;--card:#fff;--ink:#14213a;--mut:#5b6d86;--line:#dde3ec;--mbd:#7d8fa8;--track:#eef2f7;--l:#0a6f80;--r:#1aa3b8;--teal:#0d8a9e;--warn:#c2410c;--toc:#e09000}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1220;--card:#121b2c;--ink:#e8eef7;--mut:#93a4bd;--line:#26334a;--mbd:#4a6084;--track:#1b2740;--l:#0e8ea3;--r:#38bdd0;--teal:#38bdd0;--warn:#fb923c}}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark;--bg:#0b1220;--card:#121b2c;--ink:#e8eef7;--mut:#93a4bd;--line:#26334a;--mbd:#4a6084;--track:#1b2740;--l:#0e8ea3;--r:#38bdd0;--teal:#38bdd0;--warn:#fb923c}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+.wrap{max-width:1100px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 40px}
+.top{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+h1{font-size:20px;margin:0;flex:1 1 300px}
+h1 small{display:block;font-size:13px;font-weight:500;color:var(--mut);margin-top:2px}
+.btn{font:inherit;font-size:14px;font-weight:700;padding:7px 13px;border:1.5px solid var(--mbd);border-radius:10px;background:var(--card);color:var(--ink);cursor:pointer;touch-action:manipulation;min-height:40px}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.ctl{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:flex-end}
+.ctl label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mut)}
+.ctl input,.ctl select{font:inherit;font-size:20px;font-weight:700;padding:6px 10px;border:1.5px solid var(--mbd);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.ctl input{width:6.2em;text-align:center;letter-spacing:1px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.ctl select{font-size:16px;-webkit-appearance:none;appearance:none;padding-right:32px;background-image:linear-gradient(45deg,transparent 50%,var(--mut) 50%),linear-gradient(135deg,var(--mut) 50%,transparent 50%);background-position:right 16px center,right 11px center;background-size:5px 5px;background-repeat:no-repeat}
+.ctl .tz{font-size:13px;color:var(--mut);padding-bottom:10px}
+.info{font-size:14px;color:var(--mut);margin-top:10px}
+.info b{color:var(--ink)}
+.msg{color:var(--warn);font-size:13px;min-height:1em;margin-top:6px}
+.chart{position:relative;margin-top:6px}
+.tk{position:relative;height:22px;margin-left:var(--lw);margin-right:var(--rw);font:12px ui-monospace,Menlo,Consolas,monospace;color:var(--mut)}
+.tk span{position:absolute;transform:translateX(-50%);white-space:nowrap;bottom:2px}
+.tk span.e0{transform:none}.tk span.e1{transform:translateX(-100%)}
+.row{display:flex;align-items:center;height:34px}
+.row .nm{flex:0 0 var(--lw);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:8px}
+.row .nm i{font-style:normal;color:var(--mut);font-weight:600;margin-right:4px}
+.row .bar{flex:1;position:relative;height:24px;background:var(--track);border-radius:4px}
+.row .bar b{position:absolute;top:0;bottom:0;color:#fff;font:800 12px ui-monospace,Menlo,monospace;display:flex;align-items:center;justify-content:center;border-radius:3px;overflow:hidden}
+.row .bar b.L{background:var(--l)}.row .bar b.R{background:var(--r)}
+.row .tot{flex:0 0 var(--rw);text-align:right;font:700 13px ui-monospace,Menlo,monospace}
+.row .tot em{font-style:normal;color:var(--mut);font-weight:500}
+.tocl{position:absolute;top:22px;bottom:0;border-left:1.5px dashed var(--toc);pointer-events:none}
+.tocl span{position:absolute;bottom:-17px;left:-14px;font-size:10px;color:var(--toc)}
+.lg{display:flex;gap:14px;font-size:12px;color:var(--mut);margin-top:22px;flex-wrap:wrap}
+.lg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:12px;color:var(--mut);font-weight:700;padding:6px;border-bottom:1.5px solid var(--line);white-space:nowrap}
+td{padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top;white-space:nowrap}
+td.m{font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap}
+td.hl{font-weight:800}
+td.dz{color:var(--teal)}
+.tw{overflow-x:auto}
+.foot{font-size:12px;color:var(--mut);margin-top:8px}
+.err{padding:30px 10px;text-align:center;color:var(--mut)}
+.cw{--lw:150px;--rw:92px}@media(max-width:640px){.cw{--lw:92px;--rw:74px}h1{font-size:18px}.row .nm{font-size:12.5px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="err">교대표를 여는 중…</div></div>
+<script>
+(function(){"use strict";
+var $=function(s){return document.querySelector(s)};
+var esc=function(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+var p2=function(n){return String(n).padStart(2,"0")};
+var hhmm=function(ms,off){var d=new Date(ms+(off||0)*6e4);return p2(d.getUTCHours())+":"+p2(d.getUTCMinutes())};
+var hm=function(m){m=Math.round(m);var s=m<0?"-":"";m=Math.abs(m);return s+Math.floor(m/60)+":"+p2(m%60)};
+var utc=function(o){return "UTC"+(o>=0?"+":"-")+Math.floor(Math.abs(o)/60)+(Math.abs(o)%60?":"+p2(Math.abs(o)%60):"")};
+/* 링크(#d=…)의 자료: FlightBrief '🔗 교대표 링크'가 만듦. 서버로 보내지지 않는 # 뒤에만 있음 */
+function dec(h){var s=h.replace(/-/g,"+").replace(/_/g,"/");while(s.length%4)s+="=";var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return JSON.parse(new TextDecoder().decode(u))}
+function enc(o){var u=new TextEncoder().encode(JSON.stringify(o)),b="";for(var i=0;i<u.length;i++)b+=String.fromCharCode(u[i]);return btoa(b).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
+var D=null,t0=0,basis="dep";
+try{var m=/[#&]d=([A-Za-z0-9_-]+)/.exec(location.hash);if(m)D=dec(m[1])}catch(e){D=null}
+var ok=D&&D.v===1&&isFinite(D.t0)&&D.T>0&&Array.isArray(D.s)&&Array.isArray(D.c);
+if(!ok){$("#app").innerHTML='<div class="err"><b>교대표 자료가 없습니다.</b><br>FlightBrief의 CREW REST에서 ‘🔗 교대표 링크’로 보낸 링크를 열어 주세요.</div>';return}
+t0=D.t0;basis=D.b||"dep";var T0=D.o||D.t0;
+var off=function(){return basis==="utc"?0:basis==="kst"?540:basis==="dest"?D.tz[1]:D.tz[0]};
+var blbl=function(){return basis==="utc"?"UTC":basis==="kst"?"KST UTC+9":(basis==="dest"?D.dest:D.dep)+" 현지 "+utc(off())};
+var who=function(k){for(var i=0;i<D.c.length;i++)if(D.c[i][0]===k)return D.c[i][1];return k};
+function paint(){
+  var o=off(),T=D.T,X=function(t){return(t/T*100).toFixed(3)+"%"},target=T*2/D.c.length;
+  var ticks=[0].concat(D.s.map(function(x){return x[1]})),tk=ticks.map(function(t,i){return'<span class="'+(i===0?"e0":i===ticks.length-1?"e1":"")+'" style="left:'+X(t)+'">'+hhmm(t0+t*6e4,o)+"</span>"}).join("");
+  var rows=D.c.map(function(c){var k=c[0],tot=0,bars=D.s.map(function(s){var sd=s[2]===k?"L":s[3]===k?"R":"";if(!sd)return"";tot+=s[1]-s[0];return'<b class="'+sd+'" style="left:calc('+X(s[0])+' + 1px);width:calc('+X(s[1]-s[0])+' - 1px)">'+sd+"</b>"}).join(""),d=Math.round(tot-target);
+    return'<div class="row"><div class="nm"><i>'+esc(k)+"</i>"+esc(c[1])+'</div><div class="bar">'+bars+'</div><div class="tot">'+hm(tot)+' <em>'+(d>=0?"+":"")+d+"</em></div></div>"}).join("");
+  var tl=[["TOC",D.toc],["TOD",D.tod]].filter(function(x){return x[1]!=null&&x[1]>0&&x[1]<T}).map(function(x){return'<div class="tocl" style="left:calc(var(--lw) + (100% - var(--lw) - var(--rw)) * '+(x[1]/T).toFixed(4)+')"><span>'+x[0]+"</span></div>"}).join("");
+  $("#chart").innerHTML='<div class="tk">'+tk+"</div>"+rows+tl;
+  var last=-1e9;Array.prototype.forEach.call(document.querySelectorAll("#chart .tk span"),function(e,i,a){var r=e.getBoundingClientRect();if(i===a.length-1){var p=a[i-1];while(p&&p.style.visibility==="hidden")p=p.previousElementSibling;if(p&&p.getBoundingClientRect().right+4>r.left)p.style.visibility="hidden";return}if(r.left<last+4)e.style.visibility="hidden";else last=r.right});
+  $("#tbl").innerHTML='<table><thead><tr><th>#</th><th>시간 ('+esc(blbl())+')</th><th>Z</th><th class="hide-s">'+esc(D.dest)+" 현지</th><th>길이</th><th>왼쪽 (L)</th><th>오른쪽 (R)</th><th>휴식</th></tr></thead><tbody>"+D.s.map(function(s,i){var a=t0+s[0]*6e4,b=t0+s[1]*6e4;
+    return"<tr><td>"+(i+1)+'</td><td class="m hl">'+hhmm(a,o)+"–"+hhmm(b,o)+'</td><td class="m">'+hhmm(a)+"–"+hhmm(b)+'</td><td class="m dz hide-s">'+hhmm(a,D.tz[1])+"–"+hhmm(b,D.tz[1])+'</td><td class="m">'+hm(s[1]-s[0])+'</td><td class="hl">'+esc(who(s[2]))+'</td><td class="hl">'+esc(who(s[3]))+"</td><td>"+esc((s[4]||[]).map(who).join(", "))+"</td></tr>"}).join("")+"</tbody></table>";
+  $("#info").innerHTML="이륙 <b>"+hhmm(t0).replace(":","")+"Z</b> ("+esc(D.dep)+" 현지 "+hhmm(t0,D.tz[0])+") · 비행시간 <b>"+hm(T)+"</b> · 도착 예정 <b>"+hhmm(t0+T*6e4).replace(":","")+"Z</b> ("+esc(D.dest)+" 현지 "+hhmm(t0+T*6e4,D.tz[1])+")"+(t0!==T0?' · <span style="color:var(--warn)">원래 이륙 '+hhmm(T0).replace(":","")+"Z에서 "+(t0>T0?"+":"")+hm((t0-T0)/6e4)+"</span>":"");
+  $("#lb").textContent="표시 "+blbl();
+  try{var n=Object.assign({},D,{t0:t0,o:T0,b:basis});history.replaceState(null,"","#d="+enc(n))}catch(e){}
+}
+function setTo(v){v=String(v).replace(/\D/g,"");if(v.length<3||v.length>4)return"0925처럼 4자리(UTC)로 넣으세요";var h=+v.slice(0,-2),mi=+v.slice(-2);if(h>23||mi>59)return"시각이 맞지 않습니다";
+  var d=new Date(T0),c=Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h,mi);while(c-T0>12*36e5)c-=864e5;while(T0-c>12*36e5)c+=864e5;t0=c;paint();return""}
+var thm=function(){var dk=document.documentElement.getAttribute("data-theme")==="dark"||!document.documentElement.getAttribute("data-theme")&&matchMedia("(prefers-color-scheme: dark)").matches;return dk};
+$("#app").innerHTML='<div class="top"><h1>'+esc((D.fl?D.fl+"  ":"")+(D.r||D.dep+"→"+D.dest))+" · CREW REST<small>"+esc(D.f||"")+(D.dt?" · "+esc(D.dt):"")+'</small></h1><button class="btn" id="thm"></button><button class="btn pri" id="shr">🔗 링크 공유</button></div>'+
+ '<div class="card"><div class="ctl"><label>이륙 시각 (Z)<input id="to" inputmode="numeric" maxlength="4" autocomplete="off" value="'+hhmm(t0).replace(":","")+'"></label><span class="tz" id="tz"></span><label>교대 시각 표시 기준<select id="bs"><option value="dep">이륙 공항 현지 ('+esc(D.dep)+')</option><option value="utc">UTC</option><option value="dest">도착 공항 현지 ('+esc(D.dest)+')</option><option value="kst">KST</option></select></label><button class="btn" id="rs">↺ 원래 이륙 시각</button></div><div class="msg" id="msg"></div><div class="info" id="info"></div></div>'+
+ '<div class="card cw"><div class="chart" id="chart"></div><div class="lg"><span><i style="background:var(--l)"></i>L 왼쪽 좌석</span><span><i style="background:var(--r)"></i>R 오른쪽 좌석</span><span>빈칸 휴식</span><span id="lb"></span><span>오른쪽 숫자: 근무 합계 · 균등 대비(분)</span></div></div>'+
+ '<div class="card tw" id="tbl"></div>'+
+ '<div class="foot">FlightBrief에서 만든 교대표입니다. 이륙 시각을 바꾸면 근무 길이는 그대로 두고 시각만 옮깁니다. 이 내용은 링크 안에만 들어 있고 서버에 저장되지 않습니다. 회사 규정·기장 판단이 우선합니다.</div>';
+$("#bs").value=basis;
+$("#bs").onchange=function(e){basis=e.target.value;paint()};
+var ti=$("#to");ti.oninput=function(){var v=ti.value.replace(/\D/g,"");if(v.length===4){$("#msg").textContent=setTo(v)}else $("#msg").textContent=""};
+ti.onchange=function(){$("#msg").textContent=setTo(ti.value)};
+ti.onfocus=function(){setTimeout(function(){ti.select()},0)};
+$("#rs").onclick=function(){t0=T0;ti.value=hhmm(T0).replace(":","");$("#msg").textContent="";paint()};
+var tb=$("#thm"),tl=function(){tb.textContent=thm()?"☀️ 주간":"🌙 야간"};tl();
+tb.onclick=function(){var n=thm()?"light":"dark";document.documentElement.setAttribute("data-theme",n);try{localStorage.setItem("crTheme",n)}catch(e){}tl()};
+$("#shr").onclick=function(){var u=location.href,t=(D.fl||"")+" CREW REST 교대표";if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){$("#shr").textContent="링크 복사됨";setTimeout(function(){$("#shr").textContent="🔗 링크 공유"},1800)});};
+document.title=(D.fl?D.fl+" ":"")+"CREW REST 교대표";
+paint();
+if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(function(){});
+})();
+</script>
+</body>
+</html>

@@ -27,7 +27,7 @@ input[type=number]{text-align:right}
 :root[data-theme=dark] #pv img{filter:invert(.9) hue-rotate(180deg)}
 .top h1{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}.thm{margin-left:auto;font-size:13px;line-height:1.3;padding:6px 12px;font-weight:600;white-space:nowrap}.top .thm,.top .updb:not(.new){border:1.5px solid var(--mbd)}
 </style><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="월간 스케쥴"><meta name="theme-color" content="#0b3d91"><style>.updb{font-size:12px;line-height:1.3;padding:4px 10px;border-radius:14px;border:1px solid #64748b;background:transparent;color:inherit;cursor:pointer;white-space:nowrap;font-weight:600;vertical-align:middle}.updb.new{background:#f97316;border-color:#f97316;color:#fff;animation:updp 1.6s ease-in-out infinite}@keyframes updp{0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.55)}50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}}.updt{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1e293b;color:#fff;padding:9px 16px;border-radius:10px;font-size:14px;z-index:99999;box-shadow:0 4px 14px rgba(0,0,0,.3)}</style></head><body><main>
-<header class="top"><h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.24</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button><button class="thm" id="thm" type="button"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div></header>
+<header class="top"><h1>스케줄표 변환 <small style="font-size:13px;color:var(--mt);font-weight:400">V2.25</small> <button class="updb" id="updb" type="button" hidden title="새 버전 확인 · 적용"></button><button class="thm" id="thm" type="button"></button></h1><div class="mt">Fridge View + CWP Crew Roster PDF → MONTHLY SKD</div></header>
 <section class="card" id="guide"><details><summary>▼ 사용설명서</summary><div class="mt gd" style="margin-top:8px">
 <h3>① 회사 포털에서 PDF 2개 받기</h3>
 <ol><li><b>Crew Web Portal</b>에 로그인하고 위 메뉴의 <b>My Schedule</b>을 엽니다. 변환할 달로 옮깁니다.</li>
@@ -393,7 +393,7 @@ function dark(){var t=R.getAttribute('data-theme');return t==='dark'||(t!=='ligh
 function paint(){var k=dark();b.textContent=k?'☀️ 주간':'🌙 야간';b.setAttribute('aria-label',k?'야간 화면 · 누르면 주간':'주간 화면 · 누르면 야간');if(mc)mc.content=k?'#0e1420':'#0b3d91'}
 b.onclick=function(){var t=dark()?'light':'dark';R.setAttribute('data-theme',t);try{localStorage.setItem('skdTheme',t)}catch(e){}paint()};
 if(mq.addEventListener)mq.addEventListener('change',paint);paint()})();</script><script>/* 업데이트 버튼: 앱에 들어올 때마다 조용히 새 버전 확인 → 있으면 버튼에 표시, 누르면 적용 */
-(function(){var CUR='V2.24',PFX='skd-v',b=document.getElementById('updb');
+(function(){var CUR='V2.25',PFX='skd-v',b=document.getElementById('updb');
 if(!b||!('serviceWorker' in navigator)||location.protocol!=='https:'||window.top!==window)return;
 var nv=null,busy=false,applying=false;
 function toast(t){var d=document.createElement('div');d.className='updt';d.textContent=t;document.body.appendChild(d);setTimeout(function(){d.remove()},2600)}

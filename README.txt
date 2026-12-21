@@ -88,6 +88,10 @@
  - 5 Pilots(FLY 운항승무원 5명) Duty Code 추가: PIC ZC · 교대 기장(P2) VC · 추가 편성 기장 QC · 부기장 VF (표시 옵션에서 수정 가능)
  - 관련 근거 자료에 5 Pilots Duty Code 표와 주의 사항 추가
 
+■ v2.25 변경 내용
+ - 교대표 링크 페이지(crew/) 추가: FlightBrief CREW REST의 ‘🔗 교대표 링크’로 보낸 교대표를 열고, 이륙 시각을 바꾸면 교대 시각을 다시 계산함 (자료는 링크 안에만 있음)
+ - 오프라인 저장이 교대표 페이지와 겹치지 않게 정리 (SKD 앱 화면에는 변화 없음)
+
 ■ v2.24 변경 내용
  - 사용설명서 추가 (Crew Web Portal › My Schedule › 📋 ▾에서 Crew Roster Report · Fridge View Report 받는 방법)
  - Duty Code 근거 표에 5 Pilots 열 추가, 따로 있던 5 Pilots 표 삭제
