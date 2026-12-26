@@ -1,4 +1,4 @@
-스케줄표 변환 앱 V2.26 - 배포 방법
+스케줄표 변환 앱 V2.27 - 배포 방법
 ===========================
 
 ■ 파일 구성
@@ -87,6 +87,9 @@
 ■ v2.22 변경 내용
  - 5 Pilots(FLY 운항승무원 5명) Duty Code 추가: PIC ZC · 교대 기장(P2) VC · 추가 편성 기장 QC · 부기장 VF (표시 옵션에서 수정 가능)
  - 관련 근거 자료에 5 Pilots Duty Code 표와 주의 사항 추가
+
+■ v2.27 변경 내용
+ - Duty Code: FLY인데 CWP에 POSN이 비어 있는 승무원을 기장은 P1(이미 있으면 다음 P)·부기장은 다음 F로 보고 계산 — FLY 5명 편이 5 Pilots(ZC·VC·QC·VF)로 계산됨 (표의 POSN 칸은 CWP 그대로 빈칸)
 
 ■ v2.26 변경 내용
  - Duty Code: 한 편의 FLY 승무원이 2명이고 CWP에 POSN이 비어 있으면(예: 기종 변경 편 DUE TO FLEET CHNG) 기장 P1·부기장 F1로 보고 C·F를 넣음 (표의 POSN 칸은 CWP 그대로 빈칸)
